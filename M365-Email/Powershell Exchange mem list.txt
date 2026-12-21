@@ -9,22 +9,21 @@ $DGName = Get-DynamicDistributionGroup -Identity YOUR_DISTRIBUTION_GROUP
 Get-Recipient -RecipientPreviewFilter ($DGName.RecipientFilter)
 
 
-[09:01] Steve Baigrie
+[HH:MM] YOUR_NAME
 $members = Get-DynamicDistributionGroup "YOUR_DISTRIBUTION_GROUP"
-Get-Recipient -RecipientPreviewFilter $members.RecipientFilter | select Displayname,PrimarySmtpAddress > "C:\DLISTMEM\DLISTMEM.txt"
+Get-Recipient -RecipientPreviewFilter $members.RecipientFilter | select Displayname,PrimarySmtpAddress > "C:\Temp\DLISTMEM.txt"
 
 
 
-$DGName = "YOUR_ORG CPF"
+$DGName = "YOUR_DISTRIBUTION_GROUP_1"
 Get-DistributionGroupMember -Identity $DGName | Select Name, PrimarySMTPAddress |
-Export-CSV "C:\DLISTMEM\YOUR_ORGCPF.txt"-NoTypeInformation -Encoding UTF8
+Export-CSV "C:\Temp\YOUR_GROUP_1.txt" -NoTypeInformation -Encoding UTF8
 
-$DGName = "YOUR_ORGMRF"
+$DGName = "YOUR_DISTRIBUTION_GROUP_2"
 Get-DistributionGroupMember -Identity $DGName | Select Name, PrimarySMTPAddress |
-Export-CSV "C:\DLISTMEM\YOUR_ORGMRF.txt"-NoTypeInformation -Encoding UTF8
+Export-CSV "C:\Temp\YOUR_GROUP_2.txt" -NoTypeInformation -Encoding UTF8
 
 
 
 
 $FTE = Get-DynamicDistributionGroup YOUR_DISTRIBUTION_GROUP; Get-Recipient -RecipientPreviewFilter $FTE.RecipientFilter -OrganizationalUnit $FTE.RecipientContainer|Sort-Object Name,recipienttype
-

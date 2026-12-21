@@ -1,3 +1,7 @@
+param(
+    [string]$OutputPath = "$env:USERPROFILE\Desktop\combined_results.csv"
+)
+
 function Get-OfficeVersion {
     try {
         $officeSoftware = Get-CimInstance -Query "SELECT * FROM Win32_Product WHERE Name LIKE 'Microsoft Office%'" | Select-Object -First 1 -ErrorAction Stop
@@ -45,7 +49,7 @@ try {
     }
 
     Write-Host "Exporting to CSV"
-    $CompList | Export-Csv -Path C:\Users\Control\Desktop\combined_results.csv -NoTypeInformation
+    $CompList | Export-Csv -Path $OutputPath -NoTypeInformation
 
     Write-Host "Script Completed"
 } catch {

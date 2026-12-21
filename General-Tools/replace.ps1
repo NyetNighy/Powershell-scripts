@@ -1,3 +1,3 @@
-$content = Get-Content -Path "C:\Powershell\ExportSignLogs1m.ps1" -Raw
+$content = Get-Content -Path ".\ExportSignLogs.ps1" -Raw
 $content = $content -replace '[“”]', '"' -replace '[‘’]', "'"
-$content | Set-Content -Path "C:\Powershell\ExportSignLogs1m_FIXED.ps1"
+$content | Set-Content -Path ".\ExportSignLogs_FIXED.ps1"
