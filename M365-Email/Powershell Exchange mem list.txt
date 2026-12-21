@@ -1,0 +1,29 @@
+
+$DGName = "YOUR_DISTRIBUTION_GROUP"
+Get-DynamicDistributionGroupMember -Identity $DGName | Select Name, PrimarySMTPAddress |
+Export-CSV "C:\Distribution-List-Members-All.csv" -NoTypeInformation -Encoding UTF8
+
+Get-Recipient -RecipientPreviewFilter (get-dynamicdistributiongroup group1@contoso.com).RecipientFilter -OrganizationalUnit $group.RecipientContainer | Select Displayname,alias,userprincipalname,emailaddress | Export-Csv "c:\output.csv" -Notypeinformation 
+
+$DGName = Get-DynamicDistributionGroup -Identity YOUR_DISTRIBUTION_GROUP
+Get-Recipient -RecipientPreviewFilter ($DGName.RecipientFilter)
+
+
+[HH:MM] YOUR_NAME
+$members = Get-DynamicDistributionGroup "YOUR_DISTRIBUTION_GROUP"
+Get-Recipient -RecipientPreviewFilter $members.RecipientFilter | select Displayname,PrimarySmtpAddress > "C:\Temp\DLISTMEM.txt"
+
+
+
+$DGName = "YOUR_DISTRIBUTION_GROUP_1"
+Get-DistributionGroupMember -Identity $DGName | Select Name, PrimarySMTPAddress |
+Export-CSV "C:\Temp\YOUR_GROUP_1.txt" -NoTypeInformation -Encoding UTF8
+
+$DGName = "YOUR_DISTRIBUTION_GROUP_2"
+Get-DistributionGroupMember -Identity $DGName | Select Name, PrimarySMTPAddress |
+Export-CSV "C:\Temp\YOUR_GROUP_2.txt" -NoTypeInformation -Encoding UTF8
+
+
+
+
+$FTE = Get-DynamicDistributionGroup YOUR_DISTRIBUTION_GROUP; Get-Recipient -RecipientPreviewFilter $FTE.RecipientFilter -OrganizationalUnit $FTE.RecipientContainer|Sort-Object Name,recipienttype
